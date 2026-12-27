@@ -56,10 +56,115 @@ namespace KargoDesiOtomasyonu
             }
         }
 
+        // ============================================================
+        // 1. ÜYE BÖLÜMÜ: Doğrulama, Desi Hesabı ve Kargo Ekleme
+        // ============================================================
+
+        static double PozitifSayiAl(string mesaj)
+        {
+            double deger;
+            while (true)
+            {
+                Console.Write(mesaj);
+                string giris = Console.ReadLine() ?? "";
+
+                if (double.TryParse(giris, out deger) && deger > 0)
+                {
+                    return deger;
+                }
+                Console.WriteLine("Hata: Lütfen sıfırdan büyük geçerli bir sayı girin!");
+            }
+        }
+
+        static int AktarmaSayisiAl(string mesaj)
+        {
+            int deger;
+            while (true)
+            {
+                Console.Write(mesaj);
+                string giris = Console.ReadLine() ?? "";
+
+                if (int.TryParse(giris, out deger) && deger >= 0)
+                {
+                    return deger;
+                }
+                Console.WriteLine("Hata: Lütfen 0 veya daha büyük bir tam sayı girin!");
+            }
+        }
+
+        static double DesiHesapla(double en, double boy, double yukseklik)
+        {
+            return (en * boy * yukseklik) / DESI_BOLENI;
+        }
+
+        static string PaketSinifiBelirle(double desi)
+        {
+            if (desi <= 5)
+                return "Küçük";
+            else if (desi <= 15)
+                return "Orta";
+            else
+                return "Büyük";
+        }
+
+        static double TabanUcretGetir(string paketSinifi)
+        {
+            switch (paketSinifi)
+            {
+                case "Küçük": return 80.0;
+                case "Orta": return 150.0;
+                case "Büyük": return 250.0;
+                default: return 80.0;
+            }
+        }
+
         static void KargoEkle()
         {
-            Console.WriteLine("Kargo ekleme modülü bir sonraki aşamada eklenecek.");
+            if (kayitSayisi >= MAX_KAYIT)
+            {
+                Console.WriteLine("Kayıt kapasitesi doldu!");
+                return;
+            }
+
+            Console.Write("Gönderici Adı Soyadı: ");
+            string gonderici = (Console.ReadLine() ?? "").Trim();
+
+            Console.Write("Alıcı Adı Soyadı: ");
+            string alici = (Console.ReadLine() ?? "").Trim();
+
+            double en = PozitifSayiAl("Paket Eni (cm): ");
+            double boy = PozitifSayiAl("Paket Boyu (cm): ");
+            double yukseklik = PozitifSayiAl("Paket Yüksekliği (cm): ");
+            int aktarmaSayisi = AktarmaSayisiAl("Aktarma Bölgesi Sayısı (0, 1, 2...): ");
+
+            double desi = DesiHesapla(en, boy, yukseklik);
+            string sinif = PaketSinifiBelirle(desi);
+            double tabanUcret = TabanUcretGetir(sinif);
+
+            // Recursive aktarma ücreti hesabı 2. üye tarafından eklenecek
+            double aktarmaUcreti = 0;
+            double toplamUcret = tabanUcret + aktarmaUcreti;
+
+            string takipNo = "KRG" + (1001 + kayitSayisi);
+
+            takipNolar[kayitSayisi] = takipNo;
+            gondericiler[kayitSayisi] = gonderici;
+            alicilar[kayitSayisi] = alici;
+            paketSiniflari[kayitSayisi] = sinif;
+            ucretler[kayitSayisi] = toplamUcret;
+            kayitSayisi++;
+
+            Console.WriteLine("\n--- Kargo Kaydedildi ---");
+            Console.WriteLine($"Takip No       : {takipNo}");
+            Console.WriteLine($"Desi / Sınıf   : {desi:F2} desi ({sinif} Paket)");
+            Console.WriteLine($"Taban Ücret    : {tabanUcret:F2} TL");
+            Console.WriteLine($"Aktarma Ücreti : {aktarmaUcreti:F2} TL");
+            Console.WriteLine($"TOPLAM ÜCRET   : {toplamUcret:F2} TL");
         }
+
+        // ============================================================
+        // 2. ÜYE BÖLÜMÜ (Fork sonrası ekip arkadaşı tamamlayacak)
+        // ============================================================
 
         static void KargolariListele()
         {
