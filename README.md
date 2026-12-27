@@ -4,8 +4,8 @@ Manisa Celal Bayar Üniversitesi — Kırkağaç Meslek Yüksekokulu
 **BLI 1117 Programlama Temelleri** Dersi 2026-2027 Güz Yarıyılı Ekip Projesi
 
 ## Ekip Üyeleri
-- **1. Üye (Depo Sahibi):** [Ad Soyad] - [Öğrenci No] (`@demensercan-oss`)
-- **2. Üye:** [Arkadaşının Adı Soyadı] - [Öğrenci No] (`@erdenkabulu34-png`)
+- **1. Üye (Depo Sahibi):** [Sercan Demen] - [2618009063] (`@demensercan-oss`)
+- **2. Üye:** [Erden Kabulü] - [2618009087] (`@erdenkabulu34-png`)
 
 ## Proje Hakkında
 Bu C# konsol uygulaması; kargo paketlerinin en, boy ve yükseklik değerlerini alarak desi hesabını yapar, paket sınıfına göre taban ücreti belirler ve aktarma bölgesi sayısına göre kademeli ek ücreti özyinelemeli (recursive) olarak hesaplar.
