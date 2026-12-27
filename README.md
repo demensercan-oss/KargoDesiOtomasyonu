@@ -5,7 +5,7 @@ Manisa Celal Bayar Üniversitesi — Kırkağaç Meslek Yüksekokulu
 
 ## Ekip Üyeleri
 - **1. Üye (Depo Sahibi):** [Ad Soyad] - [Öğrenci No] (`@demensercan-oss`)
-- **2. Üye:** [Arkadaşının Adı Soyadı] - [Öğrenci No] (`@arkadasin_kullanici_adi`)
+- **2. Üye:** [Arkadaşının Adı Soyadı] - [Öğrenci No] (`@erdenkabulu34-png`)
 
 ## Proje Hakkında
 Bu C# konsol uygulaması; kargo paketlerinin en, boy ve yükseklik değerlerini alarak desi hesabını yapar, paket sınıfına göre taban ücreti belirler ve aktarma bölgesi sayısına göre kademeli ek ücreti özyinelemeli (recursive) olarak hesaplar.
