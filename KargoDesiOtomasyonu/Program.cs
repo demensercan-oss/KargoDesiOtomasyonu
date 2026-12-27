@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 
 namespace KargoDesiOtomasyonu
 {
@@ -112,9 +112,9 @@ namespace KargoDesiOtomasyonu
             switch (paketSinifi)
             {
                 case "Küçük": return 80.0;
-                case "Orta": return 150.0;
+                case "Orta":  return 150.0;
                 case "Büyük": return 250.0;
-                default: return 80.0;
+                default:      return 80.0;
             }
         }
 
@@ -141,8 +141,7 @@ namespace KargoDesiOtomasyonu
             string sinif = PaketSinifiBelirle(desi);
             double tabanUcret = TabanUcretGetir(sinif);
 
-            // Recursive aktarma ücreti hesabı 2. üye tarafından eklenecek
-            double aktarmaUcreti = 0;
+            double aktarmaUcreti = AktarmaUcretiHesapla(aktarmaSayisi);
             double toplamUcret = tabanUcret + aktarmaUcreti;
 
             string takipNo = "KRG" + (1001 + kayitSayisi);
@@ -163,22 +162,86 @@ namespace KargoDesiOtomasyonu
         }
 
         // ============================================================
-        // 2. ÜYE BÖLÜMÜ (Fork sonrası ekip arkadaşı tamamlayacak)
+        // 2. ÜYE BÖLÜMÜ: Recursive Aktarma Ücreti, Listeleme, Arama, Sıralama
         // ============================================================
+
+        static double AktarmaUcretiHesapla(int aktarmaSayisi)
+        {
+            if (aktarmaSayisi <= 0)
+                return 0;
+
+            // Her aktarma bölgesi kademeli olarak ek ücret oluşturur (1. bölge 20 TL, 2. bölge +40 TL...)
+            return (aktarmaSayisi * 20.0) + AktarmaUcretiHesapla(aktarmaSayisi - 1);
+        }
 
         static void KargolariListele()
         {
-            Console.WriteLine("Listeleme modülü ekip arkadaşı tarafından eklenecek.");
+            if (kayitSayisi == 0)
+            {
+                Console.WriteLine("Henüz kayıtlı kargo bulunmamaktadır.");
+                return;
+            }
+
+            Console.WriteLine("\n--- KAYITLI TÜM KARGOLAR ---");
+            for (int i = 0; i < kayitSayisi; i++)
+            {
+                Console.WriteLine($"{i + 1}. {takipNolar[i]} | Gönderici: {gondericiler[i]} | Alıcı: {alicilar[i]} | Sınıf: {paketSiniflari[i]} | Ücret: {ucretler[i]:F2} TL");
+            }
         }
 
         static void KargoAra()
         {
-            Console.WriteLine("Arama modülü ekip arkadaşı tarafından eklenecek.");
+            if (kayitSayisi == 0)
+            {
+                Console.WriteLine("Arama yapılacak kargo kaydı bulunmamaktadır.");
+                return;
+            }
+
+            Console.Write("Aranacak Takip No veya Alıcı Adı: ");
+            string aranan = (Console.ReadLine() ?? "").Trim().ToLower();
+
+            if (string.IsNullOrEmpty(aranan))
+            {
+                Console.WriteLine("Lütfen boş olmayan bir arama kelimesi girin.");
+                return;
+            }
+
+            bool bulundu = false;
+            Console.WriteLine("\n--- ARAMA SONUÇLARI ---");
+            for (int i = 0; i < kayitSayisi; i++)
+            {
+                if (takipNolar[i].ToLower().Contains(aranan) || alicilar[i].ToLower().Contains(aranan))
+                {
+                    Console.WriteLine($"{takipNolar[i]} | Gönderici: {gondericiler[i]} | Alıcı: {alicilar[i]} | Sınıf: {paketSiniflari[i]} | Ücret: {ucretler[i]:F2} TL");
+                    bulundu = true;
+                }
+            }
+
+            if (!bulundu)
+            {
+                Console.WriteLine("Eşleşen kargo kaydı bulunamadı.");
+            }
         }
 
         static void UcretleriSirala()
         {
-            Console.WriteLine("Sıralama modülü ekip arkadaşı tarafından eklenecek.");
+            if (kayitSayisi == 0)
+            {
+                Console.WriteLine("Sıralanacak kargo kaydı bulunmamaktadır.");
+                return;
+            }
+
+            double[] siraliUcretler = new double[kayitSayisi];
+            Array.Copy(ucretler, siraliUcretler, kayitSayisi);
+            Array.Sort(siraliUcretler);
+
+            Console.WriteLine("\n--- KARGO ÜCRETLERİ (KÜÇÜKTEN BÜYÜĞE) ---");
+            int sira = 1;
+            foreach (double ucret in siraliUcretler)
+            {
+                Console.WriteLine($"{sira}. {ucret:F2} TL");
+                sira++;
+            }
         }
     }
 }
