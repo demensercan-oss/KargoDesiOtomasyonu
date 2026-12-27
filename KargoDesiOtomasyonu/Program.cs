@@ -191,12 +191,57 @@ namespace KargoDesiOtomasyonu
 
         static void KargoAra()
         {
-            Console.WriteLine("Arama modülü bir sonraki aşamada eklenecek.");
+            if (kayitSayisi == 0)
+            {
+                Console.WriteLine("Arama yapılacak kargo kaydı bulunmamaktadır.");
+                return;
+            }
+
+            Console.Write("Aranacak Takip No veya Alıcı Adı: ");
+            string aranan = (Console.ReadLine() ?? "").Trim().ToLower();
+
+            if (string.IsNullOrEmpty(aranan))
+            {
+                Console.WriteLine("Lütfen boş olmayan bir arama kelimesi girin.");
+                return;
+            }
+
+            bool bulundu = false;
+            Console.WriteLine("\n--- ARAMA SONUÇLARI ---");
+            for (int i = 0; i < kayitSayisi; i++)
+            {
+                if (takipNolar[i].ToLower().Contains(aranan) || alicilar[i].ToLower().Contains(aranan))
+                {
+                    Console.WriteLine($"{takipNolar[i]} | Gönderici: {gondericiler[i]} | Alıcı: {alicilar[i]} | Sınıf: {paketSiniflari[i]} | Ücret: {ucretler[i]:F2} TL");
+                    bulundu = true;
+                }
+            }
+
+            if (!bulundu)
+            {
+                Console.WriteLine("Eşleşen kargo kaydı bulunamadı.");
+            }
         }
 
         static void UcretleriSirala()
         {
-            Console.WriteLine("Sıralama modülü bir sonraki aşamada eklenecek.");
+            if (kayitSayisi == 0)
+            {
+                Console.WriteLine("Sıralanacak kargo kaydı bulunmamaktadır.");
+                return;
+            }
+
+            double[] siraliUcretler = new double[kayitSayisi];
+            Array.Copy(ucretler, siraliUcretler, kayitSayisi);
+            Array.Sort(siraliUcretler);
+
+            Console.WriteLine("\n--- KARGO ÜCRETLERİ (KÜÇÜKTEN BÜYÜĞE) ---");
+            int sira = 1;
+            foreach (double ucret in siraliUcretler)
+            {
+                Console.WriteLine($"{sira}. {ucret:F2} TL");
+                sira++;
+            }
         }
     }
 }
